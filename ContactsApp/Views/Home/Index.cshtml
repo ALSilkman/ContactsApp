@@ -1,0 +1,33 @@
+﻿@model List<PhoneNumber>
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<h2>Contact List</h2>
+<a asp-controller="Contact" asp-action="Add">Add New Contact</a>
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Phone Number</th>
+            <th>Address</th>
+            <th>Note</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var phoneNumber in Model)
+        {
+            <tr>
+                <td>@phoneNumber.ContactName</td>
+                <td>@phoneNumber.ContactPhoneNumber</td>
+                <td>@phoneNumber.StreetAddress</td>
+                <td>@phoneNumber.PersonalNote</td>
+                <td>
+                    <a asp-controller="PhoneNumber" asp-action="Edit" asp-route-id="@phoneNumber.PhoneNumberID" asp-route-slug="@phoneNumber.Slug">Edit</a>
+                    <a asp-controller="PhoneNumber" asp-action="Delete" asp-route-id="@phoneNumber.PhoneNumberID" asp-route-slug="@phoneNumber.Slug">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
